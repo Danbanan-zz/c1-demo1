@@ -1,12 +1,8 @@
 # Calculator Testing TODO
 
-## Tests to add
-
-- [ ] Add test cases for every calculator method: `add`, `subtract`, `multiply`, and `divide`.
-- [ ] Include decimal calculations and use an assertion tolerance (delta), for example `assertEquals(expected, actual, 1e-9)`, where floating-point rounding can affect the result.
-- [ ] Test values outside the finite `double` range: adding `Double.MAX_VALUE` to itself returns positive infinity in Java. Decide whether the calculator should allow that result or treat overflow as an error, then test the chosen behavior.
-- [ ] Decide how division by zero should work. Java `double` division returns infinity for a nonzero value divided by `0.0`, and `NaN` for `0.0 / 0.0`; alternatively, the calculator could reject a zero divisor and test for an `ArithmeticException` with `assertThrows`.
-- [ ] Correct the existing addition case `-1,-1,0` to expect `-2` (or keep it failing only if intentionally using it to observe a test failure).
+## Todo week 2
+[ ] add method square(double number) + tests with positive and negative nbrs
+[ ] add method power(double base, double exponent) + tests with positive and negative nbrs
 
 ## Notes
 
