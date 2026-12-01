@@ -31,4 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
-.env
+
+### OTHER ###
+.env.*
+Thumbs.db
+.DS_Store

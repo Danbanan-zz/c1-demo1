@@ -14,13 +14,13 @@ class CalculatorTest {
 
     private Calculator calc; //declared here because otherwise limited to the scope of setup()
 
-    @BeforeEach  //makes this method run before each method with the @Test tag
+    @BeforeEach  //makes this method run before each method with the @Test/@ParameterizedTest/@RepeatedTest/@TestTemplate annotation
     void setUp()
     {
         calc = new Calculator(); //initializes a new instance of Calculator for each test
     }
 
-    /* old test case done before I saw that parameterized tests for junit is a thing. Benefits are less verbose code and when looping over an array with values to insert into the testcase this will show a 1 test for each array and also less code sine parameterized test tag handles the looping over the array. Also console output is more verbose and useful. For the commented test below i could add prints to console for each loop printing what got added, what the reulst was and what we expected but its almost al lthere with parameterized test. Also if a test fails it doesnt abort the looping.
+    /* old test case done before I saw that parameterized tests for junit is a thing. Benefits are less verbose code and when looping over an array with values to insert into the testcase this will show a 1 test for each array and also less code sine parameterized test annotation handles the looping over the array. Also console output is more verbose and useful. For the commented test below i could add prints to console for each loop printing what got added, what the reulst was and what we expected but its almost al lthere with parameterized test. Also if a test fails it doesnt abort the looping.
     @Test
     void add()
     {
@@ -33,7 +33,7 @@ class CalculatorTest {
         //to access: tCases[0][0] gives 1, tCases[0] gives double[1,3,4]
         //when doing python courses on boot.dev I saw they did their unit tests like this, putting stuff in array and looping over the check, so trying it out here. Limitation is that for any input to add() that isn't a double I need to create a new test method, I assume
 
-        for (double[] tc : tCases)  //for in loop, was confused by the syntax, used to python,   ":" means "in"
+        for (double[] tc : tCases)  //for each in loop, was confused by the syntax, used to python,   ":" means "in"
         {
             double result = calc.add(tc[0], tc[1]);
 
