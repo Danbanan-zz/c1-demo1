@@ -26,6 +26,11 @@ public class Calculator
         return a / b;
     }
 
+    public int divideZeroException(int a, int b)   //divide by zero to throw math exception because infinity and NaN are returned if i use double
+    {
+        return a / b;
+    }
+
     /*  template
     public double x(double a, double b)
     {

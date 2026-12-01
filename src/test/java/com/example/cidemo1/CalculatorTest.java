@@ -17,10 +17,10 @@ class CalculatorTest {
     @BeforeEach  //makes this method run before each method with the @Test/@ParameterizedTest/@RepeatedTest/@TestTemplate annotation
     void setUp()
     {
-        calc = new Calculator(); //initializes a new instance of Calculator for each test
+        calc = new Calculator(); //initializes a new instance, named calc, of Calculator for each test
     }
 
-    /* old test case done before I saw that parameterized tests for junit is a thing. Benefits are less verbose code and when looping over an array with values to insert into the testcase this will show a 1 test for each array and also less code sine parameterized test annotation handles the looping over the array. Also console output is more verbose and useful. For the commented test below i could add prints to console for each loop printing what got added, what the reulst was and what we expected but its almost al lthere with parameterized test. Also if a test fails it doesnt abort the looping.
+    /* old test case done before I saw that parameterized tests for junit is a thing. Benefits are less verbose code and when looping over an array with values to insert into the testcase this will show a 1 test for each array and also less code sine parameterized test annotation handles the looping over the array. Also console output is more verbose and useful. For the commented test below I could add prints to console for each loop printing what got added, what the result was and what we expected, but it's almost all there with parameterized test, also if a test fails it doesn't abort the looping.
     @Test
     void add()
     {
@@ -49,7 +49,7 @@ class CalculatorTest {
         "1,3,4",        // add ints
         "3.5,99,102.5", // add decimals
         "0,5,5",        // add with zero
-        "0.0,5,5",      // add with decimal zero, it make 0 into 0.0 automatically(when it inserts it into double a) so this isn't techincally needed but in case anything changes this might maybe be good to have, unsure
+        "0.0,5,5",      // add with decimal zero, it makes 0 into 0.0 automatically(when it inserts it into double a) so this isn't techincally needed but in case anything changes this might maybe be good to have, unsure
         "0,-1, -1",     // neg add with zero
         "-5,6,1",       // add past zero
         "-5.5,6,0.5",   // add with decimal past zero
@@ -59,12 +59,14 @@ class CalculatorTest {
         "0.1,0.2,0.3",   // deltas fixes floating point error its becomes 0.300000004 something
         "1.7976931348623157E308,1,1.7976931348623157E308",  //it cant represent such a small step at such big numbers(exponents) so it rounds to the same value
         "1.7976931348623157E308,1.7976931348623157E308,Infinity",  //overflow
+        "hej,då,hejdå",  //test to see what happens with strings added to a double method, expected to fail
+
     })
     void addTests(double a, double b, double expected)
     {
         double actual = calc.add(a, b);
         assertEquals(expected, actual, 1e-9); //1e-9 is an allround value and not good for all tests as they get close to 0 or for very large results. For our purposes and to not get completely bogged down we are goign with 1e-9
-        //System.out.printf("Actual value was %f%n", actual); //not needed, junit output actual value if it fails and it doesnt whne it passes since actual and expected are the same then.
+        //System.out.printf("Actual value was %f%n", actual); //not needed, junit output actual value if it fails and it doesn't whne it passes since actual and expected are the same then.
     }
 
 
@@ -75,7 +77,7 @@ class CalculatorTest {
                     "5,3,2",        // sub ints
                     "0.3,0.2,0.1", // sub decimals floating point error 0.09999999999999998
                     "5,0,5",        // sub with zero
-                    "0.0,5,-5",      // sub with decimal zero, it make 0 into 0.0 automatically(when it inserts it into double a) so this isn't techincally needed but in case anything changes this might maybe be good to have, unsure
+                    "0.0,5,-5",      // sub with decimal zero, it make 0 into 0.0 automatically(when it inserts it into double a) so this isn't technically needed but in case anything changes this might maybe be good to have, unsure
                     "0,-1, 1",     // neg sub with zero
                     "-5,6,-11",       // sub past zero
                     "-5.5,6,-11.5",   // sub with decimal past zero
@@ -84,7 +86,7 @@ class CalculatorTest {
                     "-10,-5,-5",      // neg sub neg
                     "3,3,1",         // make it fail
                     "-1.7976931348623157E308,1,-1.7976931348623157E308",  //it cant represent such a small step at such big numbers(exponents) so it rounds to the same value
-                    "-1.7976931348623157E308,1.7976931348623157E308,-Infinity"  //overflow
+                    "-1.7976931348623157E308,1.7976931348623157E308,-Infinity",  //overflow
             })
     void subtractTests(double a, double b, double expected)
     {
@@ -141,6 +143,19 @@ class CalculatorTest {
         assertEquals(expected, actual, 1e-9);
     }
 
+    @ParameterizedTest
+    @CsvSource
+            ({
+                    //"a,b,"
+                    "5,0",  // no expected value as this is handled in assertThrows
+            })
+    void divideZeroExceptionTests(int a, int b)
+    {
+        assertThrows( ArithmeticException.class, () -> calc.divideZeroException(a, b) );
+        //calc.divideZeroException is passed as lambda, that means that it doesnt execute the code when preparing the
+        // method arguments,it passes the code as is. Otherwise the code in the method would run and throw an exception
+        // before assertThrows is entered. In other words the code execution is deferred until there is a callback to it
+    }
 }
 
 
