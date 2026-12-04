@@ -1,8 +1,8 @@
 # Calculator Testing TODO
 
 ## Todo week 2
-[ ] add method square(double number) + tests with positive and negative nbrs
-[ ] add method power(double base, double exponent) + tests with positive and negative nbrs
+[ x] add method square(double number) + tests with positive and negative nbrs
+[ x] add method power(double base, double exponent) + tests with positive and negative nbrs
 
 ## Notes
 

@@ -20,7 +20,7 @@ public class Calculator
         return a * b;
     }
 
-    //How should the calculator handle infinity/overflow results, and floating points rounding error and the follow up problem of Double.MIN_VALUE / 2.0 * 2.0 or 0.1 + 0.2 = 0.30000000000000004
+    //Lots of decisions to make here on how to handle edge cases, maybe not use double, one options is big decimal and instead use big decimal etc
     public double divide(double a, double b)
     {
         return a / b;
@@ -38,4 +38,13 @@ public class Calculator
     }
      */
 
+    public double square(double a)  //square is what you get when you multiply a number by itself
+    {
+        return a * a;
+    }
+
+    public double power(double a, double b)
+    {
+        return Math.pow(a, b); //(base, exponent)
+    }
 }
