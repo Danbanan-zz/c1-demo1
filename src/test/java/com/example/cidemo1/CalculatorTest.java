@@ -50,7 +50,7 @@ class CalculatorTest
         "1,3,4",        // add ints
         "3.5,99,102.5", // add decimals
         "0,5,5",        // add with zero
-        "0.0,5,5",      // add with decimal zero, it makes 0 into 0.0 automatically(when it inserts it into double a) so this isn't techincally needed but in case anything changes this might maybe be good to have, unsure
+        "0.0,5,5",      // add with decimal zero, it makes 0 into 0.0 automatically(when it inserts it into double a) so this isn't technically needed but in case anything changes this might maybe be good to have, unsure
         "0,-1, -1",     // neg add with zero
         "-5,6,1",       // add past zero
         "-5.5,6,0.5",   // add with decimal past zero
@@ -179,7 +179,7 @@ class CalculatorTest
     @ParameterizedTest
     @CsvSource
         ({   //"a, b, actual",
-                "0, 0, 1",      //0 to the power of 0, is 1 because when used in formulas it changes nothing 1 * x = x, we dont want it to multiply by zero when it is in reality nothing and ruin the thing
+                "0, 0, 1",      //0 to the power of 0, is 1 because when used in formulas it changes nothing 1 * x = x, we don't want it to multiply by zero when it is in reality nothing and ruin the thing
                 "1, 0, 1",      //same as above but different  1 multiplied zero times is still 1
                 "0, -1, Infinity",   //infinity
                 "2, 0, 1",      //same as above
