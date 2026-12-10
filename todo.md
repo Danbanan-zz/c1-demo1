@@ -1,9 +1,5 @@
 # Calculator Testing TODO
 
-## Todo week 2
-[ x] add method square(double number) + tests with positive and negative nbrs
-[ x] add method power(double base, double exponent) + tests with positive and negative nbrs
-
 ## Notes
 
 - `CalculatorTest` is a unit test: it creates a `Calculator` directly and checks its arithmetic without starting Spring.
