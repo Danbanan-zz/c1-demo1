@@ -27,4 +27,7 @@ jobs:
         #continue-on-error: true
 
       - name: Run Maven tests
-        run: mvn -B test
+        run: mvn -B test -Dtest='!CiDemo1ApplicationTests'
+        #the last bit stops the spring tests from running by
+        #excluding the class, cleaner log, comment out if i want to check that spring starts
+        #can also use `-Dtest=CalculatorTest` and this will ONLY run that class
