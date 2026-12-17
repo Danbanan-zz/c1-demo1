@@ -22,9 +22,10 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Build with Maven
-        run: mvn -B package --file pom.xml  #-B batch mode, removes noise from logs
-        continue-on-error: true
+      #package includes tests so not needed
+      #- name: Build with Maven
+        #run: mvn -B package --file pom.xml  #-B batch mode, removes noise from logs
+        #continue-on-error: true
 
       - name: Run Maven tests
         run: mvn -B test -Dtest='!CiDemo1ApplicationTests'
