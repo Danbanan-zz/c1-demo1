@@ -1,12 +1,9 @@
 package com.example.cidemo1;  //always first before imports
 
 import org.junit.jupiter.params.ParameterizedTest;
-
 import org.junit.jupiter.params.provider.CsvSource;
-
 import org.junit.jupiter.api.*; //imports the classes in the org.junit.jupiter.api package
-
-import static org.junit.jupiter.api.Assertions.*; //imports the Assertions class' static members(includes methods) so I can write asserEquals() instead of Assertions.assertEquals()
+ import static org.junit.jupiter.api.Assertions.*; //imports the Assertions class' static members(includes methods) so I can write assertEquals() instead of Assertions.assertEquals()
 
 //testcomment 2
 
@@ -150,10 +147,10 @@ class CalculatorTest
                     //"a,b,"
                     "5,0",  // no expected value as this is handled in assertThrows
             })
-    void divideZeroExceptionTests(int a, int b)
+    void iDivideTests(int a, int b)
     {
-        assertThrows( ArithmeticException.class, () -> calc.divideZeroException(a, b) );
-        //calc.divideZeroException is passed as lambda, that means that it doesn't execute the code when preparing the
+        assertThrows( ArithmeticException.class, () -> calc.iDivide(a, b) );
+        //calc.iDivide is passed as lambda, that means that it doesn't execute the code when preparing the
         // method arguments,it passes the code as is, otherwise the code in the method would run and throw an exception
         // before assertThrows is entered. In other words the code execution is deferred until there is a callback to it
     }

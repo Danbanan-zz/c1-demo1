@@ -26,18 +26,6 @@ public class Calculator
         return a / b;
     }
 
-    public int divideZeroException(int a, int b)   //divide by zero to throw math exception because infinity and NaN are returned if i use double
-    {
-        return a / b;
-    }
-
-    /*  template
-    public double x(double a, double b)
-    {
-        return a operator b ;
-    }
-     */
-
     public double square(double a)  //square is what you get when you multiply a number by itself
     {
         return a * a;
@@ -47,4 +35,22 @@ public class Calculator
     {
         return Math.pow(a, b); //(base, exponent)
     }
+
+    public int iDivide(int a, int b)   //divide by zero to throw math exception because infinity and NaN are returned if i use double and this uses int so it throws exception
+    {
+        return a / b;
+    }
+
+    public int iAdd(int a, int b)
+    {
+        return a + b;
+    }
+
+            /*  template
+    public double x(double a, double b)
+    {
+        return a operator b ;
+    }
+     */
+
 }
